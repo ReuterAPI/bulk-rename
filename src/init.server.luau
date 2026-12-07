@@ -9,7 +9,7 @@ local ChangeHistoryService = game:GetService("ChangeHistoryService")
 local Selection = game:GetService("Selection")
 local StudioService = game:GetService("StudioService")
 
-local Builder = require(script.Parent.Ui.Builder)
+local Builder = require(script.Ui.Builder)
 
 local toolbar = plugin:CreateToolbar("Bulk Rename")
 local button = toolbar:CreateButton(
