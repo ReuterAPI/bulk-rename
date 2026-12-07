@@ -38,6 +38,41 @@ end)
 
 -- Everything that changes a name goes through here, so undo records one step
 -- instead of sixty.
+-- Literal replace. string.gsub treats the needle as a Lua pattern, so a user typing
+-- "(" into the find box would raise an error mid-rename. This does what the label says.
+local function replaceLiteral(text: string, needle: string, replacement: string): string
+	if needle == "" then
+		return text
+	end
+	local out = text
+	local start = 1
+	while true do
+		local first, last = string.find(out, needle, start, true)
+		if not first then
+			break
+		end
+		out = string.sub(out, 1, first - 1) .. replacement .. string.sub(out, last + 1)
+		start = first + #replacement
+	end
+	return out
+end
+
+local function stripPrefix(text: string, prefix: string): string
+	if prefix == "" or string.sub(text, 1, #prefix) ~= prefix then
+		return text
+	end
+	return string.sub(text, #prefix + 1)
+end
+
+local function stripSuffix(text: string, suffix: string): string
+	if suffix == "" then
+		return text
+	end
+	if string.sub(text, -#suffix) ~= suffix then
+		return text
+	end
+	return string.sub(text, 1, #text - #suffix)
+end
 local function applyToSelection(transform: (Instance, number) -> string)
 	local selection = Selection:Get()
 	if #selection == 0 then
@@ -71,7 +106,7 @@ local function buildName(base: string, index: number): string
 
 	local middle = base
 	if ui.find.Text ~= "" then
-		middle = string.gsub(base, ui.find.Text, ui.replace.Text)
+		middle = replaceLiteral(base, ui.find.Text, ui.replace.Text)
 	end
 
 	local number = ""
@@ -96,12 +131,8 @@ api.onReset(function()
 	applyToSelection(function(instance)
 		-- Strip what this plugin would have added, back to the base name.
 		local name = instance.Name
-		if ui.prefix.Text ~= "" then
-			name = string.gsub(name, "^" .. ui.prefix.Text, "")
-		end
-		if ui.suffix.Text ~= "" then
-			name = string.gsub(name, ui.suffix.Text .. "$", "")
-		end
+		name = stripPrefix(name, ui.prefix.Text)
+		name = stripSuffix(name, ui.suffix.Text)
 		return name
 	end)
 end)
