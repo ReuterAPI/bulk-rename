@@ -1,0 +1,8 @@
+Packages/
+*.rbxm
+*.rbxmx
+*.rbxl
+*.rbxlx
+sourcemap.json
+.DS_Store
+
