@@ -1,5 +1,7 @@
 # Bulk Rename — Roblox Studio plugin
 
+[![ci](https://github.com/ReuterAPI/bulk-rename/actions/workflows/ci.yml/badge.svg)](https://github.com/ReuterAPI/bulk-rename/actions/workflows/ci.yml)
+
 Renames every selected instance in one action: prefix, suffix, find/replace, and
 optional sequencing with zero-padding.
 
