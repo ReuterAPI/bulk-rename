@@ -6,8 +6,6 @@ optional sequencing with zero-padding.
 Studio's rename dialog handles one instance at a time. Renaming sixty parts by hand
 is where an afternoon goes.
 
-![preview](docs/preview.png)
-
 ## What it does
 
 | Field | Effect on `Part` |
