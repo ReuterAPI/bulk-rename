@@ -1,0 +1,8 @@
+{
+  "name": "bulk-rename",
+  "tree": {
+    "$className": "Folder",
+    "Main": { "$path": "src/init.server.luau" },
+    "Ui": { "$path": "src/ui" }
+  }
+}
