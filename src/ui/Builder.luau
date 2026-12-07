@@ -21,10 +21,10 @@ export type Handles = {
 }
 
 export type Api = {
-	onApply: ((() -> ()) -> ()),
-	onReset: ((() -> ()) -> ()),
-	setStatus: ((text: string, isError: boolean) -> ()),
-	setPreview: ((text: string) -> ()),
+	onApply: (() -> ()) -> (),
+	onReset: (() -> ()) -> (),
+	setStatus: (text: string, isError: boolean) -> (),
+	setPreview: (text: string) -> (),
 }
 
 local PADDING = 8
@@ -32,7 +32,7 @@ local PADDING = 8
 local function label(parent: Instance, text: string, order: number): TextLabel
 	local instance = Instance.new("TextLabel")
 	instance.Text = text
-	instance.Size = UDim2.new(1, 0, 0, 16)
+	instance.Size = UDim2.fromOffset(0, 16)
 	instance.LayoutOrder = order
 	instance.Font = Enum.Font.GothamMedium
 	instance.TextSize = 12
@@ -46,7 +46,7 @@ end
 local function field(parent: Instance, placeholder: string, order: number): TextBox
 	local instance = Instance.new("TextBox")
 	instance.PlaceholderText = placeholder
-	instance.Size = UDim2.new(1, 0, 0, 26)
+	instance.Size = UDim2.fromOffset(0, 26)
 	instance.LayoutOrder = order
 	instance.Font = Enum.Font.Gotham
 	instance.TextSize = 13
@@ -67,13 +67,11 @@ end
 local function button(parent: Instance, text: string, order: number, accent: boolean): TextButton
 	local instance = Instance.new("TextButton")
 	instance.Text = text
-	instance.Size = UDim2.new(1, 0, 0, 30)
+	instance.Size = UDim2.fromOffset(0, 30)
 	instance.LayoutOrder = order
 	instance.Font = Enum.Font.GothamBold
 	instance.TextSize = 13
-	instance.BackgroundColor3 = if accent
-		then Color3.fromRGB(47, 107, 255)
-		else Color3.fromRGB(45, 50, 62)
+	instance.BackgroundColor3 = if accent then Color3.fromRGB(47, 107, 255) else Color3.fromRGB(45, 50, 62)
 	instance.TextColor3 = Color3.fromRGB(255, 255, 255)
 	instance.BorderSizePixel = 0
 	instance.AutoButtonColor = true
@@ -88,11 +86,11 @@ end
 
 function UiBuilder.build(widget: DockWidgetPluginGui): (Handles, Api)
 	local scroll = Instance.new("ScrollingFrame")
-	scroll.Size = UDim2.new(1, 0, 1, 0)
+	scroll.Size = UDim2.fromScale(1, 1)
 	scroll.BackgroundColor3 = Color3.fromRGB(18, 21, 28)
 	scroll.BorderSizePixel = 0
 	scroll.ScrollBarThickness = 4
-	scroll.CanvasSize = UDim2.new(0, 0, 0, 520)
+	scroll.CanvasSize = UDim2.fromOffset(0, 520)
 	scroll.Parent = widget
 
 	local list = Instance.new("UIListLayout")
@@ -120,7 +118,7 @@ function UiBuilder.build(widget: DockWidgetPluginGui): (Handles, Api)
 
 	label(scroll, "NUMBERING", 9)
 	local numbering = button(scroll, "Sequence: OFF", 10, false)
-	numbering.Size = UDim2.new(1, 0, 0, 28)
+	numbering.Size = UDim2.fromOffset(0, 28)
 
 	label(scroll, "START AT", 11)
 	local startAt = field(scroll, "1", 12)
@@ -132,7 +130,7 @@ function UiBuilder.build(widget: DockWidgetPluginGui): (Handles, Api)
 	local separator = field(scroll, "_", 16)
 
 	local preview = Instance.new("TextLabel")
-	preview.Size = UDim2.new(1, 0, 0, 34)
+	preview.Size = UDim2.fromOffset(0, 34)
 	preview.LayoutOrder = 17
 	preview.Font = Enum.Font.Code
 	preview.TextSize = 12
@@ -143,7 +141,7 @@ function UiBuilder.build(widget: DockWidgetPluginGui): (Handles, Api)
 	preview.Parent = scroll
 
 	local status = Instance.new("TextLabel")
-	status.Size = UDim2.new(1, 0, 0, 18)
+	status.Size = UDim2.fromOffset(0, 18)
 	status.LayoutOrder = 18
 	status.Font = Enum.Font.Gotham
 	status.TextSize = 11
@@ -180,9 +178,7 @@ function UiBuilder.build(widget: DockWidgetPluginGui): (Handles, Api)
 	numbering.Activated:Connect(function()
 		numberingOn = not numberingOn
 		numbering.Text = if numberingOn then "Sequence: ON" else "Sequence: OFF"
-		numbering.BackgroundColor3 = if numberingOn
-			then Color3.fromRGB(47, 107, 255)
-			else Color3.fromRGB(45, 50, 62)
+		numbering.BackgroundColor3 = if numberingOn then Color3.fromRGB(47, 107, 255) else Color3.fromRGB(45, 50, 62)
 	end)
 
 	apply.Activated:Connect(function()
@@ -206,9 +202,7 @@ function UiBuilder.build(widget: DockWidgetPluginGui): (Handles, Api)
 		end,
 		setStatus = function(text, isError)
 			status.Text = text
-			status.TextColor3 = if isError
-				then Color3.fromRGB(255, 120, 120)
-				else Color3.fromRGB(130, 200, 150)
+			status.TextColor3 = if isError then Color3.fromRGB(255, 120, 120) else Color3.fromRGB(130, 200, 150)
 		end,
 		setPreview = function(text)
 			preview.Text = text

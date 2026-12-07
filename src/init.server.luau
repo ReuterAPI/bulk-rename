@@ -18,15 +18,10 @@ local button = toolbar:CreateButton(
 	"rbxasset://textures/AnimationEditor/icon_rename.png"
 )
 
-local widgetInfo = DockWidgetPluginGuiInfo.new(
-	Enum.InitialDockState.Right,
-	false,
-	false,
-	320,
-	260,
-	280,
-	220
-)
+local widgetInfo = DockWidgetPluginGuiInfo.new(Enum.InitialDockState.Right, false, false, 320, 260, 280, 220)
+-- selene: allow(deprecated)
+-- CreateDockWidgetPluginGui is still the only way to make a dockable panel;
+-- the alternative is a floating ScreenGui that the user can lose behind the viewport.
 local widget = plugin:CreateDockWidgetPluginGui("BulkRename", widgetInfo)
 widget.Title = "Bulk Rename"
 
@@ -91,9 +86,7 @@ local function applyToSelection(transform: (Instance, number) -> string)
 		ChangeHistoryService:FinishRecording(recording, Enum.FinishRecordingOperation.Commit)
 	end
 
-	api.setStatus(("Renamed %d instance%s."):format(
-		#selection, if #selection == 1 then "" else "s"
-	), false)
+	api.setStatus(("Renamed %d instance%s."):format(#selection, if #selection == 1 then "" else "s"), false)
 end
 
 local function buildName(base: string, index: number): string
