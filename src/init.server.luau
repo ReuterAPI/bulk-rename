@@ -76,17 +76,19 @@ local function applyToSelection(transform: (Instance, number) -> string)
 	end
 
 	local recording = ChangeHistoryService:TryBeginRecording("Bulk Rename")
+	local renamed = 0
 	for index, instance in ipairs(selection) do
 		local ok, result = pcall(transform, instance, index)
-		if ok and type(result) == "string" and result ~= "" then
+		if ok and type(result) == "string" and result ~= "" and result ~= instance.Name then
 			instance.Name = result
+			renamed += 1
 		end
 	end
 	if recording then
 		ChangeHistoryService:FinishRecording(recording, Enum.FinishRecordingOperation.Commit)
 	end
 
-	api.setStatus(("Renamed %d instance%s."):format(#selection, if #selection == 1 then "" else "s"), false)
+	api.setStatus(("Renamed %d instance%s."):format(renamed, if renamed == 1 then "" else "s"), false)
 end
 
 local function buildName(base: string, index: number): string
